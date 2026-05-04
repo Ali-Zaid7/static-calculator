@@ -22,11 +22,7 @@ dist/
 *.wasm
 
 # Environment files (constitution: .env* gitignored, .env.example committed)
-.env
-.env.local
-.env.*.local
-.env.development
-.env.production
+.env*
 
 # IDE / editor
 .vscode/
