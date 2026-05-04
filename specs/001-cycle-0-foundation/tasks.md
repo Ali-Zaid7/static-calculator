@@ -93,7 +93,7 @@ curl -fsS -X POST localhost:8000/calculate -H "Content-Type: application/json" \
   -d @../specs/001-cycle-0-foundation/default_inputs.json | jq -e '.success == true and .data == {}'
 curl -s -o /dev/null -w "%{http_code}" -X POST localhost:8000/calculate \
   -H "Content-Type: application/json" \
-  -d '{"bin":{"outerDiameterTop":-1,"innerDiameterTop":572,"bottomDiameter":550,"height":850,"wallThickness":5.5,"baseThickness":6.5,"inclination":22,"density":955},"pole":{"height":1100,"width":90,"depth":90,"pivotHeight":650,"bracThickness":45,"density":550},"loading":{"trashMassKg":5,"gravity":9.81}}' \
+  -d '{"bin":{"outerDiameterTop":-1,"innerDiameterTop":572,"bottomDiameter":550,"height":850,"wallThickness":5.5,"baseThickness":6.5,"inclination":22,"density":955},"pole":{"height":1100,"width":90,"depth":90,"pivotHeight":650,"bracThickness":45,"density":550},"loading":{"trashMassKg":25,"gravity":9.81}}' \
   | grep -q 422
 kill $UVICORN_PID
 grep -RE 'allow_origins\s*=\s*\["\*"\]' backend/ ; [ $? -ne 0 ]
@@ -149,7 +149,7 @@ Verifies SC-001, SC-002, SC-003, SC-007, SC-019.
 - `frontend/lib/constants.ts` exports:
   - `DEFAULT_BIN: BinInput` with the 8 fields and exact values from FR-030 (`outerDiameterTop: 610`, `innerDiameterTop: 572`, `bottomDiameter: 550`, `height: 850`, `wallThickness: 5.5`, `baseThickness: 6.5`, `inclination: 22`, `density: 955`).
   - `DEFAULT_POLE: PoleInput` with the 6 fields and exact values from FR-031, including the spelling `bracThickness: 45`.
-  - `DEFAULT_LOADING: LoadingInput` with `trashMassKg: 5`, `gravity: 9.81`.
+  - `DEFAULT_LOADING: LoadingInput` with `trashMassKg: 25`, `gravity: 9.81`.
   - `MATERIAL_PRESETS: MaterialPreset[]` of length 6: `{name: "HDPE Plastic", density: 955}`, `{name: "Mild Steel", density: 7850}`, `{name: "Aluminum", density: 2700}`, `{name: "Pressure-Treated Timber", density: 550}`, `{name: "Cast Iron", density: 7200}`, `{name: "Custom", density: 0}`.
 - `frontend/store/useStatics.ts` declares a Zustand v4 store (`create` from `zustand`, no middleware required for Cycle 0). State: `binInputs`, `poleInputs`, `loadingInputs`, `selectedBinMaterial`, `selectedPoleMaterial`. Actions: `updateBin(partial)`, `updatePole(partial)`, `updateLoading(partial)`, `selectBinMaterial(name)`, `selectPoleMaterial(name)`. Material-mirroring rule (FR-030/031): when `selectBinMaterial` is called with a non-`Custom` preset, the action sets `binInputs.density` to the preset's density; when called with `Custom`, density is left untouched. Same for pole.
 - `frontend/lib/api.ts` exports a typed Axios instance whose `baseURL` is `process.env.NEXT_PUBLIC_API_URL`, plus `calculateAll(req: CalculationRequest): Promise<CalculationResponse>`. No raw `fetch(` anywhere in `frontend/` (Constitution Tech Constraints).
