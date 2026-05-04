@@ -157,12 +157,16 @@ Additionally: `cat .gitignore` shows `.env*`, `__pycache__`, `.next`, `node_modu
 - **Float package versions in `requirements.txt`**: Render auto-redeploys and a minor
   release of FastAPI silently breaks the app. Mitigated by exact-pin (`==`) policy from
   the constitution.
-- **`@react-three/fiber` v9 alpha auto-installed**: `npm install @react-three/fiber`
-  without a version pin pulls v9, breaking R3F hooks contract assumed by Cycle 4.
-  Mitigated by exact pinning in `package.json`.
-- **Three.js bundle size shock at Cycle 4**: Scene3D import inflates initial bundle
-  by ~600 KB. Cycle 0 scaffolds a `next.config.ts` comment marking dynamic-import
-  intent so the future change is local, not architectural.
+- **Fusion-exported SVG carries presentation metadata**: a contributor exports the
+  bin DWG directly from Fusion's Design workspace as SVG and the result embeds
+  presentation-mode `<inkscape:*>` and `<sodipodi:*>` namespaces plus a non-mm
+  `viewBox`. Mitigated by the constitution's mandated export pipeline (Drawing
+  workspace → DXF → Inkscape → Plain SVG; paths only, no fonts, no metadata, mm
+  units, viewBox origin at pole base centerline).
+- **DWG asset bundled in client JS**: Next.js statically inlines small SVG imports
+  via `next/image`. The base diagram MUST be referenced as a static path under
+  `/public/diagrams/` (not `import` ed) so it ships as a separate asset, not as
+  part of the JS bundle.
 - **`GEMINI_API_KEY` accidentally committed**: pre-commit `git grep` check or, at
   minimum, a CI job MUST scan committed text for the literal `GEMINI_API_KEY=` outside
   `.env.example`.
@@ -258,7 +262,7 @@ Additionally: `cat .gitignore` shows `.env*`, `__pycache__`, `.next`, `node_modu
 - **FR-025**: `tailwind.config.ts` `content` array MUST include `./components/**/*.tsx`
   and `./app/**/*.tsx`.
 - **FR-026**: `next.config.ts` MUST exist and contain a `// TODO: enable WASM and
-  dynamic Scene3D import in Cycle 4` comment.
+  dynamic AnnotatedDiagram import in Cycle 4` comment.
 - **FR-027**: `frontend/.env.local` MUST exist locally and MUST be gitignored.
   `frontend/.env.example` MUST be committed and MUST contain exactly these two lines
   (and only these two lines, terminated with a single trailing newline):
@@ -371,8 +375,12 @@ Additionally: `cat .gitignore` shows `.env*`, `__pycache__`, `.next`, `node_modu
 ### Out of Scope (this cycle)
 
 - No `services/` folder; no calculation logic; no NumPy.
-- No Three.js / R3F components; no `Scene3D`; no `visualization/` folder beyond
-  whatever is implicitly created by Next.js scaffolding.
+- No diagram components; no `AnnotatedDiagram`, `CentroidMarker`, `CoMMarker`,
+  `ForceVectorLayer`, `DimensionLayer`, or `FBDLayer`; no `components/visualization/`
+  folder; no `lib/dwgCoordinates.ts`; no `/public/diagrams/` assets. (All belong to
+  Cycle 4 per Build Order step 8 — see constitution v2.0.0 Principle V and ADR 0001.)
+  Three.js, `@react-three/fiber`, `@react-three/drei`, `@react-spring/three`, and
+  `@types/three` MUST NOT appear in `package.json` (forbidden by constitution v2.0.0).
 - No `ResultsPanel`, `InputPanel`, or other feature components beyond layout primitives.
 - No Framer Motion animations.
 - No real Gemini API calls; route handler is stub-only.
