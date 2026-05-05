@@ -34,6 +34,13 @@ dist/
 # Claude Code workspace state (not part of project source)
 .claude/
 
+# Foreign agent artifacts
+.qwen/
+QWEN.md
+.aider*
+.continue/
+.cursor/
+
 # Logs
 *.log
 npm-debug.log*
