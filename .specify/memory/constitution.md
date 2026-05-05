@@ -144,10 +144,15 @@ gets enforced day-to-day; they are not optional ceremony.
   transitions — CSS keyframes for component-level animations are forbidden.
   `@react-spring/three` is forbidden.
 - **Backend:** Python 3.12 or 3.13 (3.13 preferred if already installed) + FastAPI —
-  strict Pydantic v2 (`pydantic==2.5.3`) models on all inputs/outputs. Pydantic v1
-  syntax is forbidden.
-- **Math:** NumPy for all numerical operations in backend services — raw Python math
-  loops are forbidden where NumPy vectorization applies.
+  strict Pydantic v2 (`pydantic==2.10.6`) models on all inputs/outputs. Pydantic v1
+  syntax is forbidden. The 2.10.6 pin is the minimum version whose pinned
+  `pydantic-core==2.27.2` ships Python 3.13 Windows wheels; 2.5.3 → 2.10.6 is fully
+  API-compatible for `BaseModel`, `Field(ge=…, le=…)`, and validator decorators —
+  the spec uses no APIs that changed in this range.
+- **Math:** NumPy (`numpy==2.1.3`) for all numerical operations in backend services —
+  raw Python math loops are forbidden where NumPy vectorization applies. The 2.1.3 pin
+  is the minimum version with Python 3.13 wheels; the 1.x → 2.x diff only removes
+  legacy aliases (`np.int_`, `np.float_`, etc.) that the spec does not use.
 - **PDF export:** ReportLab server-side for engineering reports; `jsPDF` + `html2canvas`
   client-side for quick exports only.
 - **AI:** `gemini-1.5-flash` exclusively — no other Gemini models (free-tier compliance).
