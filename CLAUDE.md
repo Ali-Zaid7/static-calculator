@@ -1,7 +1,7 @@
 # Claude Code Rules
 
 ## Current Build Phase
-Phase: Cycle 0 — Foundation & Scaffolding
+Phase: Cycle 1 — Centroid Calculation
 
 This file is generated during init for the selected agent.
 
