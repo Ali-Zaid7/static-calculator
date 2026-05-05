@@ -32,8 +32,8 @@ const config: Config = {
         border: '#2a2a4a',
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-inter)', 'sans-serif'],
+        mono: ['var(--font-mono)', 'monospace'],
       },
       boxShadow: {
         glow:          '0 0 20px rgba(79,156,249,0.3)',
